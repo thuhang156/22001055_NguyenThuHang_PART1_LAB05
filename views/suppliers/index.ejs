@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+    <h1>Danh sách Nhà Cung Cấp</h1>
+    <a href="/suppliers/new" class="btn btn-primary mb-3">Thêm Nhà Cung Cấp Mới</a>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Tên</th>
+                <th>Địa chỉ</th>
+                <th>Điện thoại</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% suppliers.forEach(supplier => { %>
+                <tr>
+                    <td>
+                        <%= supplier.name %>
+                    </td>
+                    <td>
+                        <%= supplier.address %>
+                    </td>
+                    <td>
+                        <%= supplier.phone %>
+                    </td>
+                    <td>
+                        <a href="/suppliers/<%= supplier._id %>/edit" class="btn btn-sm btn-warning">Sửa</a>
+                        <form action="/suppliers/<%= supplier._id %>/delete" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa?');">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }); %>
+        </tbody>
+    </table>
+    <%- include('../partials/footer') %>
